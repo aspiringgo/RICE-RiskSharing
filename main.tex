@@ -1,0 +1,961 @@
+\documentclass[12pt]{article}
+
+% =========================================================
+% Preamble (Actuarial / Econ journal safe)
+% =========================================================
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{geometry}
+\usepackage{setspace}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{hyperref}
+\usepackage{float}
+\usepackage{array}
+\usepackage{pgfplots}
+
+\geometry{margin=1in}
+\onehalfspacing
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  citecolor=blue,
+  urlcolor=blue
+}
+
+% =========================================================
+% Title
+% =========================================================
+\title{\textbf{RICE Multi-Period Risk-Sharing Study}\\
+\vspace{0.3em}
+\large Equation Specification, Identification, and Figure Inventory}
+
+\author{Zhengyang Liu}
+\date{February 2026}
+
+\begin{document}
+\maketitle
+
+\vspace{1em}
+
+% % =========================================================
+\section{Initial Objective and Contribution}
+% % =========================================================
+
+% This paper studies risk-sharing mechanisms embedded within a regional integrated assessment model (RICE), with particular focus on the welfare, damage, and investment implications of \emph{within-period} (single-period) risk pooling under stochastic climate--economic shocks.
+
+% The central contribution is threefold. First, we provide a transparent accounting framework mapping stochastic shocks into damages, abatement, and consumption outcomes. Second, we isolate the welfare mechanism of single-period risk sharing by imposing a strict no-carry clearing condition. Third, we validate the mechanism using impulse response functions (IRFs) and regional trajectory comparisons under both pooled and unpooled regimes.
+
+% Earlier versions of this project examined multi-period risk-sharing with intertemporal carry. The present paper deliberately restricts attention to the single-period case to establish a clean benchmark and identification baseline.
+
+This paper develops and tests a stochastic risk-sharing mechanism within a regional integrated assessment model (RICE), with emphasis on the welfare and climate-loss implications of single-period pooling. The main objective is to isolate the pure insurance value of contemporaneous redistribution under uncertainty, separate from intertemporal reserve accumulation or borrowing.
+
+The paper makes three core contributions. First, it provides a transparent accounting framework linking primitive stochastic shocks to output, damages, abatement, consumption, and welfare. Second, it introduces a no-carry, time-activated pooling design that delivers a clean identification strategy for measuring the effect of risk sharing within a common stochastic environment. Third, it evaluates the mechanism using complementary evidence from consumption-sweep diagrams, regional trajectories, impulse responses, and discounted welfare comparisons, including a fixed-pooling-intensity robustness test.
+
+The main finding is that even purely within-period climate-risk pooling can raise discounted global welfare and reduce the combined burden of discounted damages and abatement costs. The paper also shows how this benchmark connects to broader questions of equity and fairness once intertemporal carry, borrowing, and reserve accumulation are reintroduced.
+% =========================================================
+\section{Tests of Single-Period Risk-Sharing Mechanisms}
+% =========================================================
+
+\subsection{Model logic and shock transmission}
+
+\begin{figure}[H]
+\centering
+\setlength{\fboxsep}{6pt}
+\fbox{%
+\begin{minipage}{0.92\linewidth}
+\small
+\[
+\begin{array}{c}
+\boxed{\varepsilon_t \Rightarrow u_t(\tau)}
+\longrightarrow
+\boxed{\text{shock channels}} \\[4pt]
+\longrightarrow
+\boxed{Y^{\mathrm{gross}}_{r,t},\ D_{r,t},\ A^{\mathrm{abat}}_{r,t}}
+\longrightarrow
+\boxed{C^{\mathrm{pre}}_{r,t}} \\[4pt]
+\longrightarrow
+\boxed{\text{pool }(\phi_{r,t},\,S_t,\,d_t,\,s_{r,t})}
+\longrightarrow
+\boxed{C_{r,t}} \\[4pt]
+\longrightarrow
+\boxed{u_t,\ U^{\mathrm{disc}}_{\mathrm{cum}}}
+\end{array}
+\]
+\end{minipage}}
+\caption{Single-period risk-sharing logic.}
+\label{fig:logic_single_period_pool}
+\end{figure}
+
+\paragraph{Shock specification}
+
+Shocks enter multiplicatively through mean-one lognormal processes. Region- and channel-specific shocks apply to damages, abatement costs, emissions intensity, and productivity. The formal shock specification is reported in Appendix~\ref{app:shock_spec}.
+
+\paragraph{Production, damages, and abatement}
+
+For each region and period, gross output, climate damages, and abatement costs follow standard stochastic RICE-style functional forms. Net output and pre-pool consumption are then constructed from these building blocks before any redistribution takes place. The full equation set is provided in Appendix~\ref{app:prod_damage_abatement}.
+
+% =========================================================
+\subsection{Single-Period Risk Pooling with Time-Dependent Activation}
+% =========================================================
+
+\paragraph{Pool structure and activation regime}
+
+The risk-sharing pool operates as a \emph{within-period} insurance mechanism with no intertemporal carry. In contrast to a fully pooled benchmark in which the pool is active in all periods, the present specification allows the pool to be \emph{time-dependent}. Specifically, the pool is inactive in early periods and becomes active only after a pre-specified activation date.
+
+Formally, define an indicator function $\mathbb{1}\{t \ge t^{\ast}\}$, where $t^{\ast}$ denotes the pool activation period. When $t < t^{\ast}$, the economy evolves without risk sharing; when $t \ge t^{\ast}$, single-period pooling operates exactly as described below. This design permits a clean within-sample comparison between unpooled and pooled regimes under identical structural parameters and shock realizations.
+
+% Force retained core equations to remain (11)--(13)
+\setcounter{equation}{10}
+
+When the pool is active $(t \ge t^{\ast})$, each region contributes a fraction of its realized damages:
+\begin{equation}
+X_{r,t} = \phi_{r,t} D_{r,t}, \qquad 0 \le \phi_{r,t} \le 1,
+\label{eq:main_pool_contribution}
+\end{equation}
+\begin{equation}
+S_t = \sum_r X_{r,t},
+\label{eq:main_pool_size}
+\end{equation}
+\begin{equation}
+d_{r,t} = s_{r,t} d_t,
+\qquad
+\sum_r s_{r,t} = 1.
+\label{eq:main_pool_allocation}
+\end{equation}
+
+When the pool is inactive $(t < t^{\ast})$, contributions and transfers are identically zero. The full accounting identities, instantaneous clearing restriction, post-pool consumption equation, and aggregate resource conservation condition are reported in Appendix~\ref{app:single_period_pooling}.
+
+\paragraph{Welfare aggregation}
+
+Per-period welfare is computed from per-capita consumption using a population-weighted CRRA or Pareto utility representation, and discounted cumulative welfare is obtained by summing over time. The full welfare equations are reported in Appendix~\ref{app:welfare_aggregation}.
+
+Concavity implies that redistribution during active pooling periods can raise aggregate welfare even though aggregate resources are unchanged in every period.
+
+% % =========================================================
+% \subsection{Impulse Responses and Regime-Switch Evidence}
+% % =========================================================
+% \newcommand{\plotfig}[3]{%
+%   \begin{figure}[p]
+%     \centering
+%     \includegraphics[width=\linewidth]{#1}
+%     \caption{#2}
+%     \label{#3}
+%   \end{figure}
+%   \clearpage
+% }
+
+% % --- Consumption vs epsilon (shock channels) ---
+% \plotfig{consumption_sweep_plot_damage.png}{Consumption vs.\ $\varepsilon$ under damage shocks.}{fig:cve_damage}
+% \plotfig{consumption_sweep_plot_damage-abatement.png}{Consumption vs.\ $\varepsilon$ under damage\,+\,abatement shocks.}{fig:cve_damage-abatement}
+% \plotfig{consumption_sweep_plot_technological-efficiency.png}{Consumption vs.\ $\varepsilon$ under technological efficiency shocks.}{fig:cve_technological-efficiency}
+
+
+% This section documents how the economy responds to stochastic shocks under a time-dependent risk-sharing regime. Because the pooling mechanism is inactive in early periods and becomes active only after period $t^{\ast}$, the resulting trajectories provide a within-sample comparison between unpooled and pooled dynamics along the same stochastic realization.
+
+% \paragraph{Regional trajectories}
+
+% Figures~\ref{fig:traj_C}--\ref{fig:traj_Ynet} report regional trajectories for draw 17 under the regime-switch specification. In early periods $(t < t^{\ast})$, pooled and unpooled paths coincide mechanically, as no risk sharing takes place. Divergences emerge only after the pool becomes active, reflecting contemporaneous redistribution of realized climate damages.
+
+% \begin{figure}[H]
+%     \centering
+%     \includegraphics[width=0.9\linewidth]{draw017_C_adj_regional_ONvsOFF_shock_20260206_170833_dpi600.png}
+%     \caption{Regional Adjusted Consumption after Risk-Sharing.}
+%     \label{fig:traj_C}
+% \end{figure}
+
+% \begin{figure}[H]
+% \centering
+% \includegraphics[width=0.9\linewidth]{draw017_Damage_regional_ONvsOFF_shock_20260206_170833_dpi600.png}
+% \caption{Regional climate damages.}
+% \label{fig:traj_D}
+% \end{figure}
+
+% \begin{figure}[H]
+% \centering
+% \includegraphics[width=0.9\linewidth]{draw017_Yg_regional_ONvsOFF_shock_20260206_170833_dpi600.png}
+% \caption{Gross output trajectories.}
+% \end{figure}
+
+% \begin{figure}[H]
+% \centering
+% \includegraphics[width=0.9\linewidth]{draw017_Ynet_regional_ONvsOFF_shock_20260206_170833_dpi600.png}
+% \caption{Net output trajectories.}
+% \label{fig:traj_Ynet}
+% \end{figure}
+
+% The timing of these divergences aligns exactly with the activation of the pooling mechanism, confirming that the observed differences are driven by risk sharing rather than by cumulative state differences or parameter changes.
+
+% \paragraph{Impulse response functions}
+
+% Aggregate impulse response functions (IRFs) further confirm the role of single-period pooling. Prior to pool activation, shocked and deterministic paths coincide across all variables. Once the pool becomes active, impulse responses of consumption and damages exhibit clear smoothing effects, while aggregate resource constraints remain exactly satisfied.
+
+% These IRFs therefore isolate the contemporaneous insurance effect of risk sharing, free from intertemporal carry, capital accumulation differences, or anticipatory behavior.
+
+% \begin{figure}[H]
+% \centering
+% \includegraphics[width=0.85\linewidth]{IRF_dC_adj_tot_POOL_ON_SINGLE_20260130_155410.png}
+% \caption{Impulse response of aggregate consumption (pool on).}
+% \end{figure}
+
+% \begin{figure}[H]
+% \centering
+% \includegraphics[width=0.85\linewidth]{IRF_dDamage_t_POOL_ON_SINGLE_20260130_155410.png}
+% \caption{Impulse response of aggregate damages (pool on).}
+% \end{figure}
+% =========================================================
+\subsection{Impulse Responses and Regime-Switch Evidence}
+% =========================================================
+
+This section documents how stochastic shocks propagate to key target variables under the regime-switch specification, with particular emphasis on consumption. Because the pooling mechanism is inactive in early periods and becomes active only after period $t^{\ast}$, the resulting paths provide a clean within-sample comparison between unpooled and pooled dynamics under the same structural parameters and the same underlying stochastic realization.
+
+A useful way to organize the evidence is to distinguish \emph{shock-channel sensitivity} from \emph{dynamic regime-switch effects}. The first asks how a marginal shock realization affects contemporaneous consumption through a given structural channel. The second asks how those effects are transmitted over time once the pool is switched on. We begin with the first object.
+
+\paragraph{Shock processes and their mapping into consumption.}
+As defined in Appendix~\ref{app:shock_spec}, the primitive stochastic driver enters multiplicatively through a mean-one lognormal process,
+\begin{equation}
+\alpha_t
+=
+\exp\!\left(-\tfrac12\tau^2 + \tau\,\varepsilon_t\right),
+\qquad
+\varepsilon_t \sim \mathcal{N}(0,1),
+\qquad
+\mathbb{E}[\alpha_t]=1.
+\label{eq:shock_process_maintext}
+\end{equation}
+The same logic applies channel by channel through region- and mechanism-specific shock multipliers such as
+$\alpha^{\mathrm{damage}}_{r,t}$,
+$\alpha^{\mathrm{abat}}_{r,t}$,
+and
+$\alpha^{\mathrm{tfp}}_{r,t}$.
+These multipliers then enter the structural equations for gross output, damages, and abatement costs reported in Appendix~\ref{app:prod_damage_abatement}:
+\begin{align}
+Y^{\mathrm{gross}}_{r,t}
+&=
+\mathrm{TFP}_{r,t}\,
+\alpha^{\mathrm{tfp}}_{r,t}\,
+K_{r,t}^{\gamma_r}
+L_{r,t}^{1-\gamma_r}, \\
+D_{r,t}
+&=
+Y^{\mathrm{gross}}_{r,t}
+\cdot
+a_2 T_t^{a_3}
+\cdot
+\alpha^{\mathrm{damage}}_{r,t}, \\
+A^{\mathrm{abat}}_{r,t}
+&=
+Y^{\mathrm{gross}}_{r,t}
+\cdot
+\mathrm{COST1TOT}_{r,t}
+\cdot
+\left(
+\alpha^{\mathrm{abat}}_{r,t}\mu_{r,t}
+\right)^{\mathrm{expcost2}}.
+\end{align}
+Pre-pool consumption is then
+\begin{equation}
+C^{\mathrm{pre}}_{r,t}
+=
+Y^{\mathrm{net}}_{r,t} - I_{r,t},
+\qquad
+Y^{\mathrm{net}}_{r,t}
+=
+Y^{\mathrm{gross}}_{r,t}
+-
+D_{r,t}
+-
+A^{\mathrm{abat}}_{r,t}.
+\label{eq:prepool_consumption_maintext}
+\end{equation}
+
+These equations make clear that a change in the underlying shock realization $\varepsilon$ can affect consumption through several conceptually distinct channels: by increasing realized damages, by raising the resource cost of abatement, or by shifting production efficiency itself. The consumption-sweep figures below isolate these comparative-static effects one channel at a time.
+
+\paragraph{Consumption sweep with respect to the shock realization.}
+Figures~\ref{fig:cve_damage}--\ref{fig:cve_technological-efficiency} plot consumption against the underlying shock realization $\varepsilon$ for three different channels. Their purpose is diagnostic: they show how the model maps primitive stochastic disturbances into a target outcome of direct welfare relevance, namely consumption.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\linewidth]{consumption_sweep_plot_damage.png}
+    \caption{Consumption vs.\ $\varepsilon$ under damage shocks.}
+    \label{fig:cve_damage}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\linewidth]{consumption_sweep_plot_damage-abatement.png}
+    \caption{Consumption vs.\ $\varepsilon$ under combined damage and abatement shocks.}
+    \label{fig:cve_damage-abatement}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\linewidth]{consumption_sweep_plot_technological-efficiency.png}
+    \caption{Consumption vs.\ $\varepsilon$ under technological efficiency shocks.}
+    \label{fig:cve_technological-efficiency}
+\end{figure}
+
+Figure~\ref{fig:cve_damage} isolates the \emph{damage channel}. Here the shock operates through $\alpha^{\mathrm{damage}}_{r,t}$, scaling climate damages upward or downward for a given state of output and temperature. A higher realization of $\varepsilon$ increases the damage multiplier and therefore raises $D_{r,t}$, reducing net output and, all else equal, lowering consumption. This figure is useful because it shows the direct sensitivity of consumption to stochastic damage realizations without conflating that effect with changes in productivity or mitigation cost.
+
+Figure~\ref{fig:cve_damage-abatement} considers a broader disturbance in which the shock affects both realized damages and the cost of abatement. In this case, the same underlying stochastic movement worsens consumption through two margins simultaneously: it raises climate losses through $D_{r,t}$ and also increases resource diversion into abatement through $A^{\mathrm{abat}}_{r,t}$. Relative to the damage-only case, this combined channel captures a more adverse environment in which climate stress and mitigation difficulty move together. The resulting consumption sweep therefore illustrates how interacting shock channels can amplify welfare-relevant outcomes.
+
+Figure~\ref{fig:cve_technological-efficiency} isolates the \emph{technological-efficiency channel}, where the shock works through $\alpha^{\mathrm{tfp}}_{r,t}$ in the production function. Unlike the previous two cases, this channel acts first on gross output rather than directly on losses or costs. A favorable productivity realization raises $Y^{\mathrm{gross}}_{r,t}$ and tends to support higher net output and higher consumption, whereas an adverse realization depresses production and propagates forward through the full resource constraint. This figure therefore shows that the sign and curvature of the consumption response depend on the channel through which the stochastic disturbance enters the model.
+
+Taken together, Figures~\ref{fig:cve_damage}--\ref{fig:cve_technological-efficiency} establish that the model's response of consumption to shocks is structurally channel-specific rather than mechanically uniform. This is important for interpretation of later welfare results: risk sharing is not smoothing a single generic disturbance, but a collection of economically distinct shocks with different implications for output, damages, and mitigation expenditure.
+
+\paragraph{Regional trajectories under regime switching.}
+Having established how the primitive shock maps into consumption channel by channel, we now turn to the dynamic evidence under the regime-switch design. Figures~\ref{fig:traj_C}--\ref{fig:traj_Ynet} report regional trajectories for draw 17. In early periods $(t < t^{\ast})$, pooled and unpooled paths coincide mechanically because no redistribution takes place. Divergences emerge only after the pool becomes active, reflecting contemporaneous redistribution of realized climate damages under the active risk-sharing rule.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\linewidth]{draw017_C_adj_regional_ONvsOFF_shock_20260206_170833_dpi600.png}
+    \caption{Regional adjusted consumption after risk sharing.}
+    \label{fig:traj_C}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\linewidth]{draw017_Damage_regional_ONvsOFF_shock_20260206_170833_dpi600.png}
+\caption{Regional climate damages.}
+\label{fig:traj_D}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\linewidth]{draw017_Yg_regional_ONvsOFF_shock_20260206_170833_dpi600.png}
+\caption{Gross output trajectories.}
+\label{fig:traj_Yg}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\linewidth]{draw017_Ynet_regional_ONvsOFF_shock_20260206_170833_dpi600.png}
+\caption{Net output trajectories.}
+\label{fig:traj_Ynet}
+\end{figure}
+
+The timing of these divergences aligns exactly with the activation of the pooling mechanism, confirming that the observed differences are driven by risk sharing rather than by cumulative state differences or parameter changes. In this sense, the regime-switch setup acts like a built-in identification device: the same stochastic environment is observed first without insurance and then with insurance.
+
+\paragraph{Impulse response functions.}
+Aggregate impulse response functions (IRFs) provide a complementary dynamic summary. Prior to pool activation, shocked and deterministic paths coincide across the ON and OFF cases because the redistribution block is inactive. Once the pool becomes active, the IRFs of consumption and damages exhibit smoothing effects consistent with contemporaneous insurance, while aggregate feasibility remains exactly satisfied.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\linewidth]{IRF_dC_adj_tot_POOL_ON_SINGLE_20260130_155410.png}
+\caption{Impulse response of aggregate consumption (pool on).}
+\label{fig:irf_C}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\linewidth]{IRF_dDamage_t_POOL_ON_SINGLE_20260130_155410.png}
+\caption{Impulse response of aggregate damages (pool on).}
+\label{fig:irf_D}
+\end{figure}
+
+These IRFs therefore isolate the contemporaneous insurance effect of risk sharing, free from intertemporal carry, reserve accumulation, or borrowing--lending effects. Combined with the consumption-sweep diagrams above, they show both \emph{how} shocks enter the model and \emph{how} the regime-switching pool modifies their realized welfare consequences once activated.
+% =========================================================
+\subsection{Comparison Between Risk-Sharing ON and OFF}
+% =========================================================
+
+\paragraph{Single-period risk sharing vs.\ no pooling (planner, discounted metrics).}
+Table~\ref{tab:singlepool_vs_off_ce} compares the \emph{single-period} risk-sharing configuration (POOL\_ON\_SINGLE) against the no-pooling benchmark (POOL\_OFF), reporting outcomes in monetary units wherever possible. Planner welfare is converted from utility units into consumption-equivalent dollars using the approximation described in Appendix~\ref{app:cev}. The resulting discounted welfare gain is denoted by $\Delta W^{\$}$.
+
+Under single-period risk sharing, discounted consumption-equivalent welfare increases relative to the no-pooling benchmark, implying a positive $\Delta W^{\$}$. At the same time, discounted climate damages decline from $13.588$ to $12.764$ (a reduction of $0.824$), while discounted abatement expenditures rise from $0.059$ to $0.180$ (an increase of $0.120$). The net discounted cost of climate damages plus abatement therefore falls by $0.704$ (from $13.647$ to $12.943$).
+
+Because welfare gains are now expressed in the same monetary units as damages and abatement costs, $\Delta W^{\$}$ can be directly compared to the reduction in discounted climate costs. This comparison shows that the welfare improvement from single-period risk sharing is of the same order of magnitude as the reduction in discounted damage plus abatement expenditures, establishing a meaningful cost--benefit interpretation.
+
+At the regional level, welfare gains (in consumption-equivalent terms) are concentrated in ROW and CHI, while USA, RUS, and JAP experience modest welfare losses. These regional effects sum exactly to the global welfare change, reflecting pure redistribution under a concave utility function rather than changes in aggregate resources.
+
+\paragraph{Consumption-equivalent welfare comparison.}
+Because planner welfare $U$ is measured in utility units rather than monetary units, direct comparisons between $\Delta U^{\mathrm{disc}}_{\mathrm{cum}}$ and discounted damages or abatement costs are not meaningful. We therefore convert welfare changes into consumption-equivalent dollars. The exact approximation formulas are reported in Appendix~\ref{app:cev}. This transformation allows welfare gains from risk sharing to be expressed in the same monetary units as $D^{\mathrm{disc}}_{\mathrm{cum}}$ and $A^{\mathrm{disc}}_{\mathrm{cum}}$, yielding an economically interpretable cost--benefit comparison.
+
+\subsection{Diagnosing the Role of Endogenous Pooling Intensity}
+
+To isolate the pure effect of risk sharing from endogenous participation decisions, we conduct a controlled experiment in which the pooling intensity $\phi_r$ is fixed exogenously and held constant across regions and time. In the baseline specification, $\phi_r$ is chosen endogenously by the planner in each period, allowing regions to optimally decide what fraction of their contemporaneous climate damages to place into the risk-sharing pool. While this flexibility is economically meaningful, it raises the concern that welfare and damage reductions attributed to risk sharing may, in part, reflect optimized pooling intensity rather than the insurance mechanism itself.
+
+To address this identification issue, we re-run the full stochastic LSMC simulation under a fixed pooling rule $\phi_r \equiv 0.30$ for all regions and periods whenever the pool is active. All other elements of the model---including mitigation choices, climate dynamics, stochastic damage realizations, and the redistribution rule determining each region's premium share---are left unchanged. The comparison therefore cleanly isolates the effect of operating the risk-sharing pool under a uniform, non-optimizing contribution rule.
+
+\paragraph{Aggregate effects.}
+Even under fixed pooling intensity, activating the risk-sharing pool continues to deliver a reduction in discounted climate damages relative to the no-pool benchmark. Total discounted damages fall by approximately $0.46$ (in present-value output units), while discounted abatement costs rise modestly by about $0.04$. As a result, the combined discounted burden of damages and abatement $(D{+}A)$ is reduced by roughly $0.42$. This demonstrates that the risk-sharing mechanism retains genuine loss-smoothing power even when regions are prevented from endogenously adjusting their pooling rates.
+
+Consistent with this finding, discounted global welfare increases relative to the no-pool case, with a gain of $1.60$ in discounted utility units. When translated into consumption-equivalent terms, this corresponds to a positive welfare gain of approximately $\Delta W^\$ = 2.56$, evaluated at the present value of baseline consumption. Although smaller than in the endogenous-$\phi$ benchmark, the persistence of a positive consumption-equivalent gain confirms that risk sharing per se---rather than optimized pooling intensity alone---drives a meaningful portion of the welfare improvement.
+
+\paragraph{Regional distributional effects.}
+At the regional level, welfare impacts remain heterogeneous. Large and climate-vulnerable regions, particularly China and the Rest of the World aggregate, experience positive welfare gains, while some advanced economies incur small welfare losses. Importantly, the sum of regional discounted utility changes exactly matches the global welfare change, confirming internal consistency. By contrast, regional consumption-equivalent dollar measures do not aggregate by construction, reflecting the fact that they are computed via region-specific compensating variations under heterogeneous populations and utility weights.
+
+\paragraph{Interpretation.}
+Taken together, these results indicate that endogenous adjustment of pooling intensity amplifies the benefits of risk sharing but is not their sole source. Even under a conservative, uniform pooling rule, the insurance mechanism reduces aggregate climate losses and raises global welfare. This controlled experiment therefore strengthens the causal interpretation of the risk-sharing effect by demonstrating that the observed improvements are not merely an artifact of endogenous $\phi_r$ optimization, but arise from the structure of the pooling and redistribution mechanism itself.
+
+\begin{table}[t]
+\centering
+\caption{Terminal discounted outcomes with consumption-equivalent welfare. All monetary values are discounted to $t{=}1$.}
+\label{tab:singlepool_vs_off_ce}
+\begin{tabular}{lrrrrr}
+\toprule
+Run 
+& $U^{\mathrm{disc}}_{\mathrm{cum}}$
+& $\Delta W^{\$}$
+& $D^{\mathrm{disc}}_{\mathrm{cum}}$
+& $A^{\mathrm{disc}}_{\mathrm{cum}}$
+& $D{+}A$ \\
+\midrule
+POOL\_ON\_SINGLE 
+& 2039.406
+& 8.058
+& 12.764
+& 0.180
+& 12.943 \\
+
+POOL\_OFF       
+& 2034.401
+& 0
+& 13.588
+& 0.059
+& 13.647 \\
+
+\midrule
+Difference (ON -- OFF)
+& 5.005
+& 8.058
+& $-0.824$
+& 0.120
+& $-0.704$ \\
+\bottomrule
+\end{tabular}
+
+\vspace{0.3em}
+\begin{tabular}{lrr}
+\toprule
+Region & $U^{\text{disc}}_{r,\text{cum}}$ (ON\_SINGLE) & $\Delta U^{\text{disc}}_{r,\text{cum}}$ (ON\_SINGLE -- OFF) \\
+\midrule
+USA & 101.918 & $-1.129$ \\
+JAP & 34.397  & $-0.069$ \\
+EUR & 144.843 & 0.337 \\
+RUS & 37.754  & $-0.106$ \\
+CHI & 355.684 & 1.057 \\
+ROW & 1364.811 & 4.915 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{Terminal discounted outcomes with consumption-equivalent welfare. All monetary values are discounted to $t{=}1$. Fixed $\phi_r\equiv0.30$ when pool is on.}
+\label{tab:singlepool_vs_off_ce_fixedphi}
+\begin{tabular}{lrrrrr}
+\toprule
+Run 
+& $U^{\mathrm{disc}}_{\mathrm{cum}}$
+& $\Delta W^{\$}$
+& $D^{\mathrm{disc}}_{\mathrm{cum}}$
+& $A^{\mathrm{disc}}_{\mathrm{cum}}$
+& $D{+}A$ \\
+\midrule
+POOL\_ON\_SINGLE 
+& 2035.999
+& 2.557
+& 13.124
+& 0.100
+& 13.223 \\
+
+POOL\_OFF       
+& 2034.401
+& 0
+& 13.588
+& 0.059
+& 13.647 \\
+
+\midrule
+Difference (ON -- OFF)
+& 1.598
+& 2.557
+& $-0.464$
+& 0.040
+& $-0.423$ \\
+\bottomrule
+\end{tabular}
+
+\vspace{0.3em}
+\begin{tabular}{lrr}
+\toprule
+Region & $U^{\text{disc}}_{r,\text{cum}}$ (ON\_SINGLE) & $\Delta U^{\text{disc}}_{r,\text{cum}}$ (ON\_SINGLE -- OFF) \\
+\midrule
+USA & 102.771 & $-0.275$ \\
+JAP & 34.423  & $-0.043$ \\
+EUR & 144.611 & 0.104 \\
+RUS & 37.770  & $-0.090$ \\
+CHI & 354.944 & 0.317 \\
+ROW & 1361.480 & 1.584 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% =========================================================
+\section{Risk-Sharing Mechanism}
+% =========================================================
+
+This section formalizes the within-period (single-period) risk-sharing mechanism used throughout the empirical tests. We interpret the mechanism as a \emph{takaful-style mutual risk pool}: members contribute contemporaneous loss realizations into a shared fund and receive transfers according to a pre-specified allocation rule, without intertemporal reserves in the benchmark specification.
+
+\subsection{Takaful-style mutualization: primitives and accounting}
+
+Fix a period $t$ and let $r\in\mathcal{R}$ index regions. The realized climate damage for region $r$ is $D_{r,t}$, which is already endogenously generated by the RICE damage module (conditional on the shock realization and state variables). A risk-sharing pool is introduced as a pure \emph{redistribution operator} acting on contemporaneous damages, with no aggregate resource creation.
+
+\paragraph{Contribution to the pool.}
+Equation~\eqref{eq:main_pool_contribution} defines the contributed loss (or ``premium'' in loss units), where $\phi_{r,t}$ is the pooling intensity. In the empirical exercises, this intensity is either endogenously chosen by the planner or fixed exogenously for identification.
+
+\paragraph{Aggregate pool size.}
+Equation~\eqref{eq:main_pool_size} aggregates contributed losses across regions.
+
+\paragraph{Redistribution (benefit) rule.}
+Equation~\eqref{eq:main_pool_allocation} allocates the pool across regions using shares $s_{r,t}$. The complete set of pool-clearing, transfer, post-pool consumption, and zero-sum accounting equations is reported in Appendix~\ref{app:single_period_pooling}.
+
+\paragraph{Interpretation.}
+By construction, the pool is a within-period redistribution mechanism. It does not create or destroy aggregate resources, and therefore any welfare change must arise from redistribution under concavity and from the induced behavioral responses embedded in the stochastic control problem.
+
+\subsection{Share rule: capacity-based redistribution and implementation}
+
+The key design object is the share vector $\{s_{r,t}\}_{r\in\mathcal{R}}$, which determines who absorbs pooled losses. To align with takaful intuition, we interpret $s_{r,t}$ as an actuarial allocation weight reflecting \emph{ability to pay} (or ``capacity'') rather than realized losses. In the implementation, shares are computed from observables such as regional productivity and emissions responsibility (a hybrid of capacity and responsibility). The precise normalization and weight formulas are reported in Appendix~\ref{app:share_rule}.
+
+\subsection{Connection to multi-period risk sharing}
+
+Although the present paper focuses on the single-period benchmark with no carry, the same accounting logic extends naturally to multi-period schemes by allowing the pool to retain part of the period-$t$ balance as an intertemporal state. The general reserve-based budget identity and the specialization back to the single-period benchmark are reported in Appendix~\ref{app:multi_period_connection}. This paper restricts attention to the no-carry case to preserve clean identification: any ON/OFF difference after $t^\ast$ is attributable to contemporaneous redistribution rather than reserve dynamics or history dependence.
+
+\subsection{Why welfare can rise without aggregate resources changing}
+
+The central welfare intuition is simple. If utility is concave in per-capita consumption, a mean-preserving redistribution of consumption across regions can increase aggregate welfare even when total contemporaneous resources are fixed. The formal statement used in the model is reported in Appendix~\ref{app:welfare_concavity}. The regime-switch design with activation at $t^\ast$ provides a transparent check of this mechanism in the simulated trajectories and IRFs.
+
+% % =========================================================
+% \section{Equity and Fairness Rules}
+% % =========================================================
+
+% % --- Pool comparisons: constrained / unconstrained carry ---
+% \newcommand{\plotfig}[3]{%
+%   \begin{figure}[p]
+%     \centering
+%     \includegraphics[width=\linewidth]{#1}
+%     \caption{#2}
+%     \label{#3}
+%   \end{figure}
+%   \clearpage
+% }
+
+% \plotfig{8Sep_noLimitingQcarry_YretConstrained.png}{Comparison $S_t$ vs.\ $d_t$ without carry limit.}{fig:S-d}
+% \plotfig{8Sep_LimitingQcarry_YretConstrained.png}{Comparison $S_t$ vs.\ $d_t$ with carry limit (penalized borrowing).}{fig:Qlimited_S-d}
+
+% This section clarifies the fairness principles used to evaluate redistribution in the risk-sharing pool. Because the pool is a zero-sum transfer mechanism within each period, fairness criteria govern (i) \emph{who pays} and (ii) \emph{who receives} in the cross-sectional allocation. We distinguish budget balance, actuarial fairness, and broader equity criteria that allow proportional deviations while preserving symmetry.
+
+% \subsection{Budget balance and feasibility}
+
+% The most basic requirement is that the pool clears within each active period. This ensures that the pool does not create or destroy resources and that welfare comparisons are not confounded by hidden subsidies from outside the system. The exact budget-balance identities are reported in Appendix~\ref{app:fairness}.
+
+% \subsection{Spatial actuarial fairness (period-by-period mean fairness)}
+
+% A natural actuarial notion is that each member's expected inflow equals expected outflow at a given time point. In practice, however, strict conditional mean fairness for all regions simultaneously is generally incompatible with capacity-based redistribution. For that reason, actuarial fairness is used here as a benchmark diagnostic rather than as a hard implementation constraint. The formal period-by-period and discounted fairness conditions are reported in Appendix~\ref{app:fairness}.
+
+% \subsection{Equity as proportional fairness}
+
+% Many mutual insurance designs adopt \emph{equity} rather than exact actuarial fairness: members may, on average, receive less or more than they contribute, but the proportional deviation is the same across members. This idea is especially relevant in climate-risk contexts where redistributive intent is part of the normative design. The formal proportional equity rule is reported in Appendix~\ref{app:fairness}.
+
+% \subsection{Distributional principles: capacity, responsibility, and neutrality}
+
+% The implemented share rule is motivated by two normative principles widely used in international climate finance.
+
+% \paragraph{Capacity principle.}
+% Regions with higher ability to pay absorb a larger fraction of pooled damages.
+
+% \paragraph{Responsibility principle.}
+% Regions with higher emissions responsibility absorb a larger fraction of pooled damages.
+
+% \paragraph{No-arbitrage neutrality.}
+% Because the pool is a redistribution mechanism, it should not induce mechanical drifts in global aggregates. This is ensured by period-by-period budget balance and the no-carry restriction in the benchmark.
+
+% \subsection{Testable fairness diagnostics in the simulations}
+
+% We use three diagnostics in reporting redistribution outcomes.
+
+% \paragraph{(i) Budget-balance check.}
+% For each active period, one verifies that the signed transfers sum to zero, up to numerical tolerance.
+
+% \paragraph{(ii) Incidence curves (who pays vs.\ who receives).}
+% Net transfer shares can be used to identify which regions are net payers and which are net receivers in each active period.
+
+% \paragraph{(iii) Fairness gap.}
+% Expected inflows can be compared with expected outflows, either period by period or in discounted form over the entire horizon, to quantify the extent of deliberate redistributive tilt embedded in the rule. The exact mathematical definitions are reported in Appendix~\ref{app:fairness}.
+
+% \subsection{Interpretation for the single-period benchmark}
+
+% In the single-period benchmark, the pool is activated at $t^\ast$ and clears within each active period. Hence, fairness is entirely cross-sectional: there is no intertemporal fairness issue because the benchmark rules out carry-over by construction. This property is central to identification. Any welfare improvement observed in Table~\ref{tab:singlepool_vs_off_ce} and Table~\ref{tab:singlepool_vs_off_ce_fixedphi} can therefore be interpreted as the consequence of within-period risk sharing under concave utility and the induced changes in policy functions, rather than intertemporal smoothing or reserve accumulation.
+
+% =========================================================
+\section{Equity and Fairness Rules}
+% =========================================================
+
+This section extends the fairness discussion from the single-period benchmark to the broader intertemporal setting, where the risk-sharing pool may temporarily run a surplus or deficit and hence generate borrowing--lending relations across time. This extension is useful for interpretation even though the core identification exercise in the paper focuses on the no-carry benchmark. In particular, it clarifies how fairness must be understood once the pool is allowed to transfer risk not only \emph{across regions} but also \emph{across dates}.
+
+The central distinction is between \emph{spatial fairness} and \emph{intertemporal fairness}. Spatial fairness concerns which regions are net contributors and which are net beneficiaries at a given date. Intertemporal fairness concerns whether the pool is effectively borrowing from the future or contributing capital to the future through retained balances. The two figures introduced below are especially helpful because they visualize the relation between contemporaneous pooled resources $S_t$ and contemporaneous disbursements $d_t$, thereby revealing whether the system is operating as a current mutual insurance pool, a borrowing device, or a reserve-accumulating mechanism.
+
+\subsection{Budget balance and feasibility}
+
+The first fairness requirement is feasibility. At the aggregate level, the pool must satisfy a resource constraint linking contemporaneous contributions, contemporaneous payouts, and any intertemporal carry:
+\begin{equation}
+S_t + R_t Q_{t-1} = d_t + Q_t.
+\label{eq:intertemporal_pool_budget}
+\end{equation}
+Here, $Q_t$ denotes the end-of-period pool balance carried into the next period, and $R_t$ is the gross return factor applied to previously retained balances. In the single-period benchmark studied in the main empirical sections, $Q_t \equiv 0$, so the constraint collapses to $d_t = S_t$. Once carry is admitted, however, the wedge between $S_t$ and $d_t$ becomes economically meaningful.
+
+If $d_t > S_t$, the pool is disbursing more than it collects contemporaneously and must therefore rely on past reserves or effective borrowing against future resources. If instead $d_t < S_t$, the pool is retaining part of current contributions and building intertemporal reserves. Thus, the sign and magnitude of $(d_t-S_t)$ provide a direct diagnostic of intertemporal risk transfer.
+
+\subsection{Spatial actuarial fairness and cross-sectional incidence}
+
+Within any given period, fairness can first be evaluated in the standard actuarial sense: how do a region's expected inflows compare with its expected outflows? Let $X_{r,t}=\phi_{r,t}D_{r,t}$ denote region $r$'s contribution to the pool and let $d_{r,t}=s_{r,t}d_t$ denote its received transfer. The strict period-by-period actuarial fairness benchmark is
+\begin{equation}
+\mathbb{E}_t[X_{r,t}] = \mathbb{E}_t[d_{r,t}]
+\qquad \forall r.
+\end{equation}
+In a pure insurance interpretation, this condition says that each member is fairly priced in expectation at time $t$. In the present framework, however, the redistribution rule is intentionally tilted by normative weights related to capacity and responsibility. Exact actuarial fairness is therefore not imposed as a hard constraint; instead it serves as a diagnostic benchmark against which redistributive departures can be measured.
+
+To make these departures empirically interpretable, it is useful to define each region's net transfer,
+\begin{equation}
+T_{r,t} \equiv d_{r,t} - X_{r,t},
+\end{equation}
+and its normalized incidence share,
+\begin{equation}
+\theta_{r,t} \equiv \frac{T_{r,t}}{S_t},
+\qquad
+\sum_r \theta_{r,t}=0.
+\end{equation}
+A positive $\theta_{r,t}$ identifies a net receiver in period $t$, while a negative $\theta_{r,t}$ identifies a net contributor. These objects provide the cross-sectional answer to the question ``who pays and who receives?''
+
+\subsection{Equity as proportional fairness}
+
+Because climate-risk pooling is not intended to be value-neutral in the strict actuarial sense, a broader notion of fairness is needed. The relevant concept here is \emph{proportional fairness}: members may systematically receive more or less than they contribute, but the deviation is governed by a common proportional rule rather than arbitrary discrimination. Formally, one may write
+\begin{equation}
+\mathbb{E}\!\left[\sum_{t=1}^{T}\beta^{t-1} d_{r,t}\right]
+=
+\lambda
+\,
+\mathbb{E}\!\left[\sum_{t=1}^{T}\beta^{t-1} X_{r,t}\right],
+\qquad \forall r,
+\label{eq:proportional_equity_maintext}
+\end{equation}
+where $\lambda$ summarizes the common proportional wedge. When $\lambda=1$, the rule collapses to discounted actuarial fairness. When $\lambda\neq1$, redistribution is allowed, but it remains disciplined by a common structure across members.
+
+This concept is especially suitable in climate applications because the objective is not merely to pool statistically independent risks, but also to recognize ethically relevant asymmetries across regions. In that sense, the model blends insurance logic with distributive justice.
+
+\subsection{Capacity, responsibility, and fairness of the share rule}
+
+The implemented redistribution rule is based on capacity and responsibility. Regions with greater economic capacity and/or greater emissions responsibility are assigned larger absorption shares $s_{r,t}$. This means that fairness is interpreted not as equality of transfers, but as equality relative to ethically relevant characteristics. In practical terms:
+
+\paragraph{Capacity principle.}
+Higher-income or higher-productivity regions can absorb a larger portion of pooled losses without suffering comparable welfare harm.
+
+\paragraph{Responsibility principle.}
+Regions that have contributed more to the stock of emissions can reasonably be assigned a larger burden in the redistribution rule.
+
+\paragraph{Neutrality principle.}
+Even when redistribution is asymmetric across regions, aggregate feasibility must hold exactly. Fairness does not permit hidden resource creation.
+
+Together, these principles imply that a region may be a persistent net contributor not because the mechanism is unfair, but because the normatively chosen rule assigns it a larger insurance burden in view of capacity and responsibility.
+
+\subsection{Intertemporal fairness: borrowing, lending, and reserve accumulation}
+
+Once intertemporal carry is allowed, fairness must also be evaluated across time. The key issue is whether the current generation of pool participants is shifting burdens forward or backward through the state variable $Q_t$. This is precisely what Figures~\ref{fig:S-d} and \ref{fig:Qlimited_S-d} illustrate.
+
+Figure~\ref{fig:S-d} reports the case in which intertemporal risk transfer is allowed and not penalized. The comparison between $S_t$ and $d_t$ shows periods in which disbursements can exceed contemporaneous contributions, i.e.\ $d_t>S_t$. In those periods, the pool is effectively \emph{borrowing} intertemporally: current losses are being smoothed by drawing on the balance-sheet capacity of the pool rather than being fully financed by contemporaneous members alone. Economically, this corresponds to positive intertemporal risk transfer from the future toward the present. The figure therefore provides a direct visual identification of who is borrowing and who is lending through time once the no-carry restriction is relaxed.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\linewidth]{8Sep_noLimitingQcarry_YretConstrained.png}
+    \caption{Comparison of aggregate pool contributions $S_t$ and aggregate disbursements $d_t$ when intertemporal carry is allowed and unpenalized. Periods with $d_t>S_t$ indicate effective borrowing by the pool, meaning that current payouts are partly financed through intertemporal risk transfer rather than contemporaneous contributions alone.}
+    \label{fig:S-d}
+\end{figure}
+
+Figure~\ref{fig:Qlimited_S-d} reports the case in which intertemporal carry remains allowed but borrowing is penalized. Under this specification, the gap between $S_t$ and $d_t$ shifts in the opposite direction more frequently: the pool tends to satisfy $S_t>d_t$, implying that part of current contributions is retained rather than immediately paid out. In economic terms, this corresponds to \emph{negative intertemporal risk transfer}: members are not borrowing from the future, but instead contributing capital into the pool and building reserves. The borrowing penalty therefore acts as a discipline device, pushing the mechanism away from debt-financed smoothing and toward prefunding.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\linewidth]{8Sep_LimitingQcarry_YretConstrained.png}
+    \caption{Comparison of aggregate pool contributions $S_t$ and aggregate disbursements $d_t$ when intertemporal carry is allowed but borrowing is penalized. Periods with $S_t>d_t$ indicate negative intertemporal risk transfer, meaning that current members are contributing capital into the pool and building reserves rather than relying on future financing.}
+    \label{fig:Qlimited_S-d}
+\end{figure}
+
+Taken together, the two figures show that fairness in a multi-period pool cannot be evaluated solely by asking who pays and who receives within the same date. One must also ask whether the mechanism is financing current redistribution by drawing on future participants, or instead requiring current participants to prefund future claims. This is the intertemporal analogue of incidence analysis.
+
+\subsection{Fairness diagnostics used in the simulations}
+
+The simulations therefore admit three complementary diagnostics.
+
+\paragraph{(i) Within-period budget balance.}
+For any active date, signed regional net transfers must sum to zero. This verifies feasibility across members.
+
+\paragraph{(ii) Cross-sectional incidence.}
+The objects $T_{r,t}$ and $\theta_{r,t}$ identify which regions are net contributors and which are net beneficiaries in each active period.
+
+\paragraph{(iii) Intertemporal carry incidence.}
+The sign of $(d_t-S_t)$ identifies whether the pool is borrowing from the future $(d_t>S_t)$ or contributing capital to the future $(S_t>d_t)$. This is the aggregate diagnostic summarized visually in Figures~\ref{fig:S-d} and \ref{fig:Qlimited_S-d}.
+
+A useful discounted summary statistic is the regional fairness gap,
+\begin{equation}
+\Delta_r^{\mathrm{fair}}
+=
+\mathbb{E}\!\left[
+\sum_{t=1}^{T}\beta^{t-1}(d_{r,t}-X_{r,t})
+\right],
+\end{equation}
+which measures the present value of net receipts. Positive values identify long-run beneficiaries of the rule; negative values identify long-run contributors.
+
+\subsection{Interpretation relative to the single-period benchmark}
+
+These intertemporal considerations also clarify why the single-period benchmark is such a useful identification device. When the benchmark imposes $Q_t\equiv0$, the distinction between spatial and intertemporal fairness disappears, because all redistribution is contemporaneous and the aggregate identity reduces to $d_t=S_t$ in every active period. In that case, Figures~\ref{fig:S-d} and \ref{fig:Qlimited_S-d} should be read as \emph{out-of-benchmark comparison objects}: they illustrate what is gained analytically by shutting down carry in the main tests.
+
+More precisely, the single-period benchmark removes any ambiguity about whether welfare gains arise from contemporaneous mutualization or from reserve dynamics. All improvements reported in Table~\ref{tab:singlepool_vs_off_ce} and Table~\ref{tab:singlepool_vs_off_ce_fixedphi} can therefore be interpreted as the welfare effect of within-period redistribution under concavity, rather than as a consequence of debt-financed smoothing or reserve accumulation. The multi-period figures help motivate this restriction by showing exactly how carry alters the nature of fairness once borrowing and lending across time become admissible.
+% =========================================================
+\section{Conclusion}
+% =========================================================
+
+Single-period risk sharing delivers measurable welfare gains and damage reductions even in the absence of intertemporal transfers. These results establish a clean benchmark against which multi-period risk-sharing mechanisms can be evaluated.
+
+% =========================================================
+\appendix
+% =========================================================
+
+\section{Model Equations and Technical Specification}
+
+\subsection{Shock specification}
+\label{app:shock_spec}
+
+Shocks enter multiplicatively through mean-one lognormal processes:
+\begin{equation}
+\alpha_t
+=
+\exp\!\left(-\tfrac12\tau^2 + \tau\,\varepsilon_t\right),
+\qquad
+\varepsilon_t \sim \mathcal{N}(0,1),
+\qquad
+\mathbb{E}[\alpha_t]=1.
+\end{equation}
+
+Region- and channel-specific shocks apply to damages, abatement costs, emissions intensity, and productivity.
+
+\subsection{Production, damages, abatement, and pre-pool consumption}
+\label{app:prod_damage_abatement}
+
+For region $r$ and period $t$,
+\begin{align}
+Y^{\mathrm{gross}}_{r,t}
+&=
+\mathrm{TFP}_{r,t}\,
+\alpha^{\mathrm{tfp}}_{r,t}\,
+K_{r,t}^{\gamma_r}
+L_{r,t}^{1-\gamma_r}, \\[0.4em]
+D_{r,t}
+&=
+Y^{\mathrm{gross}}_{r,t}
+\cdot
+a_2 T_t^{a_3}
+\cdot
+\alpha^{\mathrm{damage}}_{r,t}, \\[0.4em]
+A^{\mathrm{abat}}_{r,t}
+&=
+Y^{\mathrm{gross}}_{r,t}
+\cdot
+\mathrm{COST1TOT}_{r,t}
+\cdot
+\left(
+\alpha^{\mathrm{abat}}_{r,t}\mu_{r,t}
+\right)^{\mathrm{expcost2}}.
+\end{align}
+
+Net output and pre-pool consumption are defined as
+\begin{align}
+Y^{\mathrm{net}}_{r,t}
+&=
+Y^{\mathrm{gross}}_{r,t}
+-
+D_{r,t}
+-
+A^{\mathrm{abat}}_{r,t}, \\
+C^{\mathrm{pre}}_{r,t}
+&=
+Y^{\mathrm{net}}_{r,t}
+-
+I_{r,t},
+\qquad
+I_{r,t} = M_{r,t} Y^{\mathrm{net}}_{r,t}.
+\end{align}
+
+\subsection{Single-period pooling, clearing, and conservation}
+\label{app:single_period_pooling}
+
+When the pool is inactive $(t < t^\ast)$, contributions and transfers are zero:
+\[
+X_{r,t} = S_t = d_{r,t} = 0.
+\]
+
+The defining restriction of the single-period model is instantaneous clearing whenever the pool is active:
+\begin{equation}
+d_t = S_t
+\quad \Longrightarrow \quad
+Q_{t+1} = 0.
+\label{eq:single_period_clearing_appendix}
+\end{equation}
+
+No borrowing, saving, or reserve accumulation is permitted across periods. When the pool is inactive, the clearing condition holds trivially with zero flows.
+
+Consumption after pooling is therefore given by
+\begin{equation}
+C_{r,t}
+=
+C^{\mathrm{pre}}_{r,t}
++
+\mathbb{1}\{t \ge t^{\ast}\}
+\left(
+\phi_{r,t} D_{r,t}
+-
+s_{r,t} S_t
+\right).
+\end{equation}
+
+Summing across regions yields exact conservation of aggregate resources in every period:
+\begin{equation}
+\sum_r C_{r,t}
+=
+\sum_r C^{\mathrm{pre}}_{r,t},
+\end{equation}
+regardless of whether the pool is active.
+
+\subsection{Welfare aggregation}
+\label{app:welfare_aggregation}
+
+Per-period welfare is computed from per-capita consumption
+$c_{r,t} = 1000 C_{r,t}/L_{r,t}$ using CRRA or Pareto utility:
+\begin{equation}
+u_t = \sum_r L_{r,t} u(c_{r,t}),
+\qquad
+U^{\mathrm{disc}}_{\mathrm{cum}}
+=
+\sum_{t=1}^T
+\beta^{t-1}
+\,\Delta t\,
+u_t.
+\end{equation}
+
+\subsection{Consumption-equivalent welfare conversion}
+\label{app:cev}
+
+Because planner welfare $U$ is measured in utility units rather than monetary units, direct comparisons between $\Delta U^{\mathrm{disc}}_{\mathrm{cum}}$ and discounted damages or abatement costs are not meaningful. We therefore convert welfare changes into consumption-equivalent dollars. Let $c_{r,t}=C_{r,t}/L_{r,t}$ denote per-capita consumption and $\eta$ the coefficient of relative risk aversion. For small policy changes, the global consumption-equivalent variation $\lambda$ is well approximated by
+\begin{equation}
+\lambda
+\approx
+\frac{\Delta U^{\mathrm{disc}}_{\mathrm{cum}}}
+{\sum_t RR_t \sum_r L_{r,t}\, c_{r,t}^{-\eta}\, C_{r,t}}.
+\end{equation}
+The corresponding dollar-equivalent welfare gain is
+\begin{equation}
+\Delta W^{\$}
+=
+\lambda \cdot
+\sum_t RR_t \sum_r C_{r,t},
+\end{equation}
+which is directly comparable to discounted climate damages and abatement expenditures.
+
+\subsection{Share rule: capacity-based redistribution}
+\label{app:share_rule}
+
+Let $w_{r,t}\ge 0$ denote a raw weight measuring capacity and/or responsibility. Then the allocation shares satisfy
+\begin{equation}
+s_{r,t} = \frac{w_{r,t}}{\sum_{j\in\mathcal{R}} w_{j,t}},
+\end{equation}
+which guarantees $\sum_r s_{r,t}=1$.
+
+A flexible two-factor specification is
+\begin{equation}
+w_{r,t} =
+\Big(\widetilde{Y}_{r,t}\Big)^{\kappa_Y}
+\Big(\widetilde{E}_{r,t}\Big)^{\kappa_E},
+\end{equation}
+where $\widetilde{Y}_{r,t}$ is a normalized measure of economic capacity and $\widetilde{E}_{r,t}$ is a normalized measure of emissions responsibility. Parameters $\kappa_Y,\kappa_E\ge 0$ determine the relative emphasis.
+
+\subsection{Connection to multi-period risk sharing}
+\label{app:multi_period_connection}
+
+Although the present paper focuses on the single-period benchmark with no carry, the above representation extends naturally to multi-period schemes by allowing the pool to retain part of the period-$t$ balance as an intertemporal state. Let $Q_t$ denote the aggregate carry (reserve) from $t$ to $t+1$. A general accounting identity is
+\begin{equation}
+S_t + R_t Q_{t-1} = d_t + Q_t,
+\end{equation}
+where $R_t$ is the gross return on the reserve. The single-period benchmark corresponds to
+\begin{equation}
+Q_{t-1}=Q_t=0 \quad \Longrightarrow \quad d_t=S_t.
+\end{equation}
+
+\subsection{Why welfare can rise without aggregate resources changing}
+\label{app:welfare_concavity}
+
+Let $u(\cdot)$ be concave in per-capita consumption. Since aggregate resources are invariant under within-period redistribution, a mean-preserving redistribution of consumption across regions can increase
+\begin{equation}
+u_t = \sum_r L_{r,t} u\!\left(\frac{1000\,C_{r,t}}{L_{r,t}}\right)
+\end{equation}
+via Jensen's inequality. Intuitively, pooling shifts marginal consumption from states or regions with low marginal utility to those with high marginal utility, generating a welfare gain even under strict period-by-period feasibility.
+
+\subsection{Fairness, equity, and diagnostic measures}
+\label{app:fairness}
+
+The most basic budget-balance condition is
+\begin{equation}
+\sum_r d_{r,t} = \sum_r X_{r,t} = S_t,
+\label{eq:fair_budget_balance_appendix}
+\end{equation}
+which ensures that the pool does not create or destroy resources.
+
+A period-by-period actuarial fairness benchmark can be written as
+\begin{equation}
+\mathbb{E}_t\!\left[X_{r,t}\right] = \mathbb{E}_t\!\left[d_{r,t}\right]
+\qquad \text{for all } r \text{ and active } t.
+\end{equation}
+
+A weaker discounted version is
+\begin{equation}
+\mathbb{E}\!\left[\sum_t \beta^{t-1} X_{r,t}\right]
+=
+\mathbb{E}\!\left[\sum_t \beta^{t-1} d_{r,t}\right].
+\end{equation}
+
+Define the discounted net value at the regional level by
+\begin{equation}
+V_r \equiv \mathbb{E}\!\left[\sum_{t=1}^T \beta^{t-1}\,(d_{r,t}-X_{r,t})\right].
+\end{equation}
+
+Equity as proportional fairness allows a common proportional wedge $\lambda$:
+\begin{equation}
+\mathbb{E}\!\left[\sum_{t=1}^T \beta^{t-1} d_{r,t}\right]
+=
+\lambda\,
+\mathbb{E}\!\left[\sum_{t=1}^T \beta^{t-1} X_{r,t}\right],
+\qquad \forall r,\quad 0\le \lambda < 1.
+\end{equation}
+
+For incidence analysis, define the signed transfer share:
+\begin{equation}
+\theta_{r,t} \equiv \frac{T_{r,t}}{S_t},
+\end{equation}
+which satisfies $\sum_r \theta_{r,t}=0$.
+
+A period-$t$ fairness gap in expected value is
+\begin{equation}
+\Delta^{\mathrm{fair}}_{r,t}
+\equiv
+\mathbb{E}_t[d_{r,t}] - \mathbb{E}_t[X_{r,t}],
+\end{equation}
+and the discounted aggregate fairness gap is
+\begin{equation}
+\Delta^{\mathrm{fair}}_{r}
+\equiv
+\mathbb{E}\!\left[\sum_{t=1}^T \beta^{t-1}(d_{r,t}-X_{r,t})\right].
+\end{equation}
+
+\bibliographystyle{apalike}
+\bibliography{references}
+
+\end{document}
